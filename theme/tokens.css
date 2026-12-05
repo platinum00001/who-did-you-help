@@ -1,0 +1,138 @@
+/* Design tokens for Who Did You Help? and Clubs for Love.
+   Component CSS may use only these variables. Colors come from theme/themes.json. */
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/fraunces-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/fraunces-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/figtree-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/figtree-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/figtree-700.woff2") format("woff2");
+}
+
+:root {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Figtree", "Segoe UI", sans-serif;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.25rem;
+  --max: 1080px;
+  --shadow: 0 12px 32px rgba(36, 48, 32, 0.08);
+  color-scheme: light;
+}
+
+:root,
+[data-theme="rtr"] {
+  --bg: #f4efe4;
+  --bg-elevated: #fffdf8;
+  --ink: #1c241c;
+  --ink-soft: #3a463c;
+  --moss: #2f5c40;
+  --moss-deep: #234632;
+  --on-moss: #f7f3ea;
+  --line: #ddd4c4;
+  --gold: #f0c75e;
+  --gold-ink: #3f2e08;
+  --focus: #f0c75e;
+  --danger-bg: #fdeceb;
+  --danger-ink: #7c1f1a;
+  --ok-bg: #e5f3ea;
+  --ok-ink: #145232;
+  --shadow: 0 12px 32px rgba(36, 48, 32, 0.08);
+  color-scheme: light;
+}
+
+[data-theme="harbour"] {
+  --bg: #eef3f3;
+  --bg-elevated: #f8fbfb;
+  --ink: #142226;
+  --ink-soft: #314248;
+  --moss: #2f6f6a;
+  --moss-deep: #245652;
+  --on-moss: #f4fbfa;
+  --line: #d3e0e0;
+  --gold: #e3c36a;
+  --gold-ink: #3d320c;
+  --focus: #e3c36a;
+  --danger-bg: #fdeceb;
+  --danger-ink: #7c1f1a;
+  --ok-bg: #e4f4f1;
+  --ok-ink: #124840;
+  --shadow: 0 12px 32px rgba(20, 40, 42, 0.08);
+  color-scheme: light;
+}
+
+[data-theme="night"] {
+  --bg: #14211c;
+  --bg-elevated: #1c2c25;
+  --ink: #f4efe4;
+  --ink-soft: #d5d0c4;
+  --moss: #8fbf9a;
+  --moss-deep: #6ea47b;
+  --on-moss: #14211c;
+  --line: #31443a;
+  --gold: #f0c75e;
+  --gold-ink: #1c241c;
+  --focus: #f0c75e;
+  --danger-bg: #3a2220;
+  --danger-ink: #ffd0cb;
+  --ok-bg: #1d3328;
+  --ok-ink: #c9efd6;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+}
+
+[data-theme="clubs"] {
+  --bg: #f7f1e6;
+  --bg-elevated: #fffaf2;
+  --ink: #2a2118;
+  --ink-soft: #4a3d30;
+  --moss: #3d5c3a;
+  --moss-deep: #2d452c;
+  --on-moss: #f7f1e6;
+  --line: #e2d5c2;
+  --gold: #c4a15a;
+  --gold-ink: #2a2118;
+  --focus: #c4a15a;
+  --danger-bg: #fdeceb;
+  --danger-ink: #7c1f1a;
+  --ok-bg: #e7f0e4;
+  --ok-ink: #1d3a1c;
+  --shadow: 0 12px 32px rgba(42, 33, 24, 0.08);
+  color-scheme: light;
+}

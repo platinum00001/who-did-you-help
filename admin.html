@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review · Who Did You Help?</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="theme/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      var allowed = { rtr: 1, harbour: 1, night: 1, clubs: 1 };
+      var saved = "";
+      try { saved = localStorage.getItem("wdyh.theme") || ""; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", (saved && allowed[saved] && saved) || "rtr");
+    })();
+  </script>
+</head>
+<body>
+  <main class="wrap stack" id="main">
+    <p><a href="./">Back to Who Did You Help?</a></p>
+    <h1>Review queue</h1>
+    <p>Magic-link login. The queue opens only if your account is in the existing <code>site_admins</code> table. Facebook posts stay pending until you approve each one, and they still do not send while the server switch is off.</p>
+    <form id="login" class="card panel">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <p><button class="button" type="submit">Email me a sign-in link</button></p>
+      <p id="login-status" role="status"></p>
+    </form>
+    <div id="queue" class="stack"></div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "perDeed": 10,
+  "perPerson": 1,
+  "peoplePointCap": 3,
+  "firstOfDay": 5,
+  "varietyBonus": 3,
+  "weeklyStreakBonus": 5,
+  "helperOfWeekDistinctDays": 3,
+  "tenPeopleBadge": 10,
+  "note": "Points reward separate deeds and weekly consistency. The number of people helped adds very little. Points are not money and do not unlock a donation."
+}

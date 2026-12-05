@@ -1,0 +1,17 @@
+[
+  {
+    "id": "first",
+    "name": "First Deed",
+    "detail": "Log your first deed."
+  },
+  {
+    "id": "ten",
+    "name": "10 Helped",
+    "detail": "Help 10 people. This counts people, not points."
+  },
+  {
+    "id": "week",
+    "name": "Helper of the Week",
+    "detail": "Log deeds on 3 different days this week. A big number on one day does not earn it."
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "three-days",
+    "name": "Three days this week",
+    "detail": "On this device only: log a deed on 3 different days this week. A missed week does not erase a longer streak.",
+    "distinctDays": 3
+  }
+]

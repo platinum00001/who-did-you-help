@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Who Did You Help?</title>
+  <meta name="description" content="What Who Did You Help? stores on your device and, when connected, in Supabase. Points are not donations.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="theme/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      var allowed = { rtr: 1, harbour: 1, night: 1, clubs: 1 };
+      var saved = "";
+      try { saved = localStorage.getItem("wdyh.theme") || ""; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", (saved && allowed[saved] && saved) || "rtr");
+    })();
+  </script>
+</head>
+<body>
+  <main class="wrap stack" id="main">
+    <p><a href="./">Back to Who Did You Help?</a></p>
+    <h1>Privacy</h1>
+    <p>Who Did You Help? is a kindness log from Platinum Limo (James Sweet) in Falmouth, Massachusetts. It sits beside Clubs for Love and Root to Rise / Inspiration Is Everywhere. This page is the privacy policy for the site and for a future Meta app review.</p>
+    <h2>On this device</h2>
+    <p>Your own deed count, points, badges, the name of who you helped, and a random device token stay in this browser (localStorage). Who you helped is not sent to the server. Points are a personal record. They are not a donation and they do not raise money.</p>
+    <h2>On the shared list, when Supabase is connected</h2>
+    <p>A deed sends the type of help, a short note, the town, how many people (1–25), an optional display name, and the date. Help requests send the need, category, and town. They do not ask for a phone number or email. Spotlights send a group name, town, and what they are doing. Links and contact details are stripped. A golf-club handoff, if you opt in, can show a town and an optional first name or role such as “in memory of her dad.” It does not collect an address or a last name, and it is public only after it is confirmed.</p>
+    <p>The community total is one counter row. The public feed is a redacted view. Contact details are not part of the help request and are never shown.</p>
+    <h2>Facebook</h2>
+    <p>Log in with Facebook stays hidden until it is turned on. Page posts, if James later turns them on, go out only after a person approves each one, and only to a Facebook Page. The Page token is a server secret. It is not in this website. Meta no longer lets apps post into Groups.</p>
+    <h2>Children</h2>
+    <p>The site is family-friendly. Please don’t enter a child’s full name, phone number, or address.</p>
+    <p>See also <a href="data-deletion.html">data deletion</a>. Last updated December 5, 2026.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "defaultTheme": "rtr",
+  "themes": [
+    "rtr",
+    "harbour",
+    "night",
+    "clubs"
+  ],
+  "maxPeople": 25,
+  "deedsPerDevicePerDay": 10,
+  "reportsToHide": 3,
+  "helpExpireDays": 14,
+  "defaultTown": "Falmouth, MA",
+  "facebookLogin": false,
+  "pollSeconds": 30
+}

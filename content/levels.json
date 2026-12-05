@@ -1,0 +1,22 @@
+[
+  {
+    "id": "start",
+    "name": "Getting started",
+    "minDeeds": 0
+  },
+  {
+    "id": "neighbor",
+    "name": "Neighbor",
+    "minDeeds": 1
+  },
+  {
+    "id": "regular",
+    "name": "Regular",
+    "minDeeds": 5
+  },
+  {
+    "id": "steady",
+    "name": "Steady",
+    "minDeeds": 15
+  }
+]

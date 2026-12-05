@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide · Who Did You Help?</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="theme/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      var allowed = { rtr: 1, harbour: 1, night: 1, clubs: 1 };
+      var params = new URLSearchParams(location.search);
+      var theme = params.get("theme");
+      document.documentElement.setAttribute("data-theme", (theme && allowed[theme] && theme) || "rtr");
+    })();
+  </script>
+</head>
+<body>
+  <main class="wrap stack">
+    <p><a href="./">Back to Who Did You Help?</a> · <a href="compare.html">Compare themes</a></p>
+    <h1>Style guide</h1>
+    <p>Colors come from <code>theme/tokens.css</code> and <code>theme/themes.json</code>. Add <code>?theme=harbour</code>, <code>night</code>, or <code>clubs</code>.</p>
+    <p><button class="button" type="button">Primary</button> <button class="button secondary" type="button">Secondary</button></p>
+    <p class="badge earned"><strong>Earned badge</strong> — Not color alone.</p>
+    <p class="badge"><strong>Waiting badge</strong> — Not yet.</p>
+    <div id="contrast" class="stack"></div>
+  </main>
+  <script>
+    (function () {
+      function channel(hex, i) {
+        var n = parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255;
+        return n <= 0.04045 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4);
+      }
+      function lum(hex) {
+        return 0.2126 * channel(hex, 0) + 0.7152 * channel(hex, 1) + 0.0722 * channel(hex, 2);
+      }
+      function ratio(a, b) {
+        var L1 = lum(a), L2 = lum(b);
+        var hi = Math.max(L1, L2), lo = Math.min(L1, L2);
+        return (hi + 0.05) / (lo + 0.05);
+      }
+      var style = getComputedStyle(document.documentElement);
+      function color(name) { return style.getPropertyValue(name).trim(); }
+      var pairs = [
+        ["ink on bg", "--ink", "--bg"],
+        ["ink-soft on bg", "--ink-soft", "--bg"],
+        ["on-moss on moss", "--on-moss", "--moss"],
+        ["gold-ink on gold", "--gold-ink", "--gold"],
+        ["danger-ink on danger-bg", "--danger-ink", "--danger-bg"],
+        ["ok-ink on ok-bg", "--ok-ink", "--ok-bg"]
+      ];
+      var root = document.getElementById("contrast");
+      pairs.forEach(function (pair) {
+        var fg = color(pair[1]);
+        var bg = color(pair[2]);
+        var p = document.createElement("p");
+        var value = ratio(fg, bg);
+        p.textContent = pair[0] + ": " + value.toFixed(2) + " to 1" + (value >= 4.5 ? " (passes AA for normal text)." : " (below 4.5).");
+        root.append(p);
+      });
+    })();
+  </script>
+</body>
+</html>
