@@ -13,12 +13,13 @@
 ## Free stack
 - **Code:** GitHub repo `platinum00001/who-did-you-help`.
 - **Hosting:** GitHub Pages (static HTML/CSS/JS, no build step).
-- **Data v1:** browser localStorage behind one swappable store module.
-- **Data v2 (shared totals and requests):** Supabase free tier (Postgres + row-level security). GitHub-only fallback: requests filed as GitHub Issues via a form, but that exposes contact info and needs a GitHub login, so Supabase is the better fit.
-- **Moderation:** new deeds and help requests start hidden until approved once shared data is on.
+- **Personal data (day one):** each person's own deed count, points and badges stay on their device (browser localStorage).
+- **Shared data (day one):** a free Supabase database (`wdyh_` tables in the existing james-sites project) records every deed anonymously, so the community total is live for everyone from launch. Help requests go there too; contact details are never publicly readable.
+- **Moderation:** every deed counts toward the community total right away, but it shows on the public kindness wall and help board only after approval.
+- **Fallback:** if the database is unreachable, the site still works with local data.
 
 ## Facebook later?
-Yes, as an optional extra, not a requirement. Facebook Login (via James's Meta developer account) makes sign-up one tap and lets people share deeds to their feed. It needs a privacy policy page, a data-deletion URL and Meta app review before the public can use it. Supabase Auth supports Facebook as a provider, so it slots in after v2. Email magic-link login is the free default meanwhile.
+Yes, as an optional extra, not a requirement. Facebook Login (via James's Meta developer account) makes sign-up one tap and lets people share deeds to their feed. It needs a privacy policy page, a data-deletion URL and Meta app review before the public can use it. Supabase Auth supports Facebook as a provider, so it slots in later. Email magic-link login is the free default meanwhile.
 
 ## Rules
 Nothing goes public to outside people, sponsors or funders without James's OK.
