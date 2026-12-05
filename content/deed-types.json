@@ -1,0 +1,49 @@
+[
+  {
+    "id": "Food",
+    "label": "Food",
+    "defaultNote": "Shared a meal or groceries.",
+    "linksToGive": true
+  },
+  {
+    "id": "Ride",
+    "label": "Ride",
+    "defaultNote": "Gave someone a ride."
+  },
+  {
+    "id": "Listened",
+    "label": "Listened",
+    "defaultNote": "Sat with someone and listened."
+  },
+  {
+    "id": "Chores",
+    "label": "Chores",
+    "defaultNote": "Helped with a chore."
+  },
+  {
+    "id": "Donation",
+    "label": "Donation",
+    "defaultNote": "Gave something that was needed.",
+    "linksToGive": true
+  },
+  {
+    "id": "Kindness",
+    "label": "Kindness",
+    "defaultNote": "Offered a small kindness."
+  },
+  {
+    "id": "Other",
+    "label": "Other",
+    "defaultNote": "Helped in a practical way."
+  },
+  {
+    "id": "golf-clubs",
+    "label": "Golf clubs",
+    "defaultNote": "A set of golf clubs found a new home.",
+    "peoplePer": 1,
+    "unit": "set",
+    "unitPlural": "sets",
+    "blurb": "Donating or rehoming a set of golf clubs counts as one person helped. Clubs for Love finds a home for the clubs, and the story can stay as quiet as you want.",
+    "href": "https://platinum00001.github.io/clubs-for-love/"
+  }
+]

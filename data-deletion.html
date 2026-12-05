@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data deletion · Who Did You Help?</title>
+  <meta name="description" content="How to delete Who Did You Help? data from this browser and from the shared list.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="theme/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      var allowed = { rtr: 1, harbour: 1, night: 1, clubs: 1 };
+      var saved = "";
+      try { saved = localStorage.getItem("wdyh.theme") || ""; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", (saved && allowed[saved] && saved) || "rtr");
+    })();
+  </script>
+</head>
+<body>
+  <main class="wrap stack" id="main">
+    <p><a href="./">Back to Who Did You Help?</a></p>
+    <h1>Data deletion</h1>
+    <p>This is the data-deletion page for Who Did You Help?, including the URL a Meta app can list.</p>
+    <h2>On this browser</h2>
+    <p>Use “Reset this browser” on the home page, or clear site data for this site in your browser. That removes your local deeds, points, badges, and the device token’s copy in this browser. The server still counts a deed that was already accepted until an admin deletes that row.</p>
+    <h2>On the shared list</h2>
+    <p>Ask Platinum Limo (James Sweet) in Falmouth, Massachusetts, to delete the row. Tell him the approximate date, town, and display name you used. You do not need to send a phone number again. He can delete the deed, spotlight, help request, or handoff in Supabase. Deleting a deed updates the community counter the next time <code>wdyh.resync_counter()</code> runs, or you can run that function after the delete.</p>
+    <h2>Facebook</h2>
+    <p>If you used Facebook login, sign out on this site and ask James to remove that auth user. If a Page post went out, the Page admin can delete the post. Posting is off until James turns the server switch on and approves each item.</p>
+    <p>See also <a href="privacy.html">privacy</a>. Last updated December 5, 2026.</p>
+  </main>
+</body>
+</html>

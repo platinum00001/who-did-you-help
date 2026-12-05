@@ -1,0 +1,26 @@
+[
+  {
+    "id": "all",
+    "label": "All"
+  },
+  {
+    "id": "deed",
+    "label": "Deeds"
+  },
+  {
+    "id": "handoff",
+    "label": "Handoffs"
+  },
+  {
+    "id": "spotlight",
+    "label": "Spotlights"
+  },
+  {
+    "id": "help",
+    "label": "Help requests"
+  },
+  {
+    "id": "milestone",
+    "label": "Milestones"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "meterGoal": 100,
+  "honestNote": "This meter counts people helped. It is not a promise of money. No sponsor is confirmed.",
+  "sponsors": [
+    {
+      "id": "slot-1",
+      "status": "placeholder"
+    },
+    {
+      "id": "slot-2",
+      "status": "placeholder"
+    }
+  ]
+}
