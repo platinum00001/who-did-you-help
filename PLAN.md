@@ -11,14 +11,14 @@ Part of a two-site set with its sister project **Clubs for Love** (see below). R
 4. **Donations, honestly**: picking a Donation or Food deed links to Root to Rise's real Give page (`https://roottorisema.org/give/?ref=wdyh`), its wish list, and its impact ladder (`content/impact-ladder.json`). The community-to-donation meter reads from `content/sponsors.json`, where each sponsor's status is placeholder or confirmed. A placeholder shows only "Sponsor coming soon", never a name or dollar amount. The site doesn't claim that points raise money until James confirms a sponsor.
 5. **Request help**: town only, scrubbed of addresses, phone numbers and emails. Every request is screened before it goes public. "I can help" goes to a coordinator queue and never shows anyone's contact details. Requests move Open, then Matched, then Done, and expire after 14 days. A banner says "Not for emergencies" and points to 988, 211 and 911.
 6. **Charity spotlights**: these go public right away, as James wants. Links, phone numbers and emails are stripped out, and there's a Report button. A spotlight hides itself after 3 reports until an admin reviews it, and admins have a hide switch.
-7. **One live newsfeed**: deeds, spotlights, help requests, milestones and club activity in one newest-first stream, with filter chips. Each item type follows exactly one rule (below). New posts arrive in real time, with a check every 30 seconds as a fallback. Screen readers hear a polite "N new items" notice.
-8. **Clubs area**: see the sister project section.
+7. **One live newsfeed**: deeds, spotlights, help requests, milestones and golf club handoffs in one newest-first stream, with filter chips. Each item type follows exactly one rule (below). New posts arrive in real time, with a check every 30 seconds as a fallback. Screen readers hear a polite "N new items" notice.
+8. **Golf club handoffs**: a handoff through Clubs for Love counts as a deed and can show in the feed (see the sister project section).
 
 ## Moderation: one rule per feed type
 | Type | Counts toward totals | Shows in feed | Facebook-eligible |
 |---|---|---|---|
 | Deed | Right away (validated) | Right away if it passes the auto-filter; held for approval if flagged | No |
-| Club deed | Right away (validated) | Same as deed | Only in milestones |
+| Golf club handoff | Right away, as a deed (validated) | Only once confirmed and opted in; town and optional first name only | Only after an admin approves it |
 | Charity spotlight | No | Right away; hides after 3 reports; admin can hide | Only after an admin approves or stars it |
 | Help request | No | Only after a coordinator approves; never with contact details | Never |
 | Milestone | Made by the system | Right away | Yes, through the outbox |
@@ -40,19 +40,17 @@ The auto-filter catches links, emails, phone numbers, street addresses, words fr
 - Facebook Login stays hidden until it's enabled. Meta's app review needs the privacy policy and data-deletion pages, which get built anyway.
 
 ## Sister project: Clubs for Love
-- **Live:** https://platinum00001.github.io/clubs-for-love/ (repo `platinum00001/clubs-for-love`, Supabase schema `clubs4love`, planned email clubs4lovema@gmail.com, with a Facebook Page). Note: the repo has a CNAME file set to `clubsforlove.com`, and its README describes a different mission from the brief (see the open question below).
-- **Mission, as James describes it:** find a home, meaning a meeting space, for clubs.
-- **Cross-links:** both sites share an "Our sites" header and footer link. Each Who Did You Help club profile links to the club's Clubs for Love listing, and back. Clubs for Love's thank-you pages invite people to "log it as a deed".
-- **Clubs area in Who Did You Help:**
-  - Club profiles (name, town, logo, optional Clubs for Love link), created by a club leader with a magic-link login.
-  - Members log deeds "for my club", either by picking the club or with a join code. A group deed (for example, "Our club served 40 meals") counts once, with people helped capped and validated.
-  - Team leaderboards by people helped and by separate deeds, weekly, monthly and all time, plus a "most consistent club" ranking.
-  - Club activity shows in the feed ("Falmouth Rotary logged 3 deeds this week"), and club milestones go to the Facebook outbox.
-  - New tables: `wdyh.clubs`, `wdyh.club_members` and `wdyh.club_deeds`, plus a leaderboard view.
+- **What it is:** Clubs for Love finds new homes for donated **golf clubs**. James's tagline: *"Giving someone's golf clubs away can be personal. Let us find a home for your golf clubs."*
+- **Live:** https://platinum00001.github.io/clubs-for-love/ (repo `platinum00001/clubs-for-love`, Supabase schema `clubs4love`, planned email clubs4lovema@gmail.com, with a Facebook Page). Its repo has a CNAME file set to `clubsforlove.com`.
+- **Tone:** warm and personal. These may be a loved one's clubs, so the copy honors the person and the story ("Dad's clubs found a new home"), never sounds transactional, and lets donors share as much or as little as they want.
+- **How the two sites connect:**
+  - **A handoff counts as a deed.** Donating or rehoming a set of golf clubs counts as a Who Did You Help deed (type `golf-clubs`, counted as 1 person helped per set). Clubs for Love's thank-you page offers "Count this as a deed" and opens the one-tap deed log, prefilled. Once both sites share the database, a confirmed handoff can record the deed automatically, through the same validated write path, so it can't be double counted.
+  - **Cross-links:** both sites share an "Our sites" header and footer link. Who Did You Help's `golf-clubs` deed chip links to Clubs for Love's donate page, and Clubs for Love links back to "See all the good happening on Cape Cod".
+  - **Club handoffs in the feed:** a new `handoff` feed type shows posts like "A set of clubs found a new home in Mashpee". By default it shows only the town and an optional first name or role ("in memory of her dad"), and only with the donor's opt-in. No addresses, contacts or last names. A handoff appears only once it's confirmed in Clubs for Love's records. Handoffs are Facebook-eligible only after an admin approves them, through the same outbox.
 
 ## Shared theme and design tokens
 - One `theme/tokens.css` defines every color, font, radius, shadow and spacing step as a CSS variable. Component styles use no hard-coded colors.
-- `theme/themes.json` defines `rtr` (the default: moss #2f5c40, cream #f4efe4, gold focus #f0c75e, Fraunces and Figtree), `harbour` (slate and teal, with the teal darkened to #2f6f6a so it passes contrast), `night`, and a `clubs` variant.
+- `theme/themes.json` defines `rtr` (the default: moss #2f5c40, cream #f4efe4, gold focus #f0c75e, Fraunces and Figtree), `harbour` (slate and teal, with the teal darkened to #2f6f6a so it passes contrast), `night`, and a `clubs` variant for Clubs for Love.
 - A tiny script in the page head applies `?theme=`, then the saved choice, then the default from config, before the page draws, so there's no flash.
 - Both sites load the same tokens file, either copied in by a small GitHub Action or served from one shared repo (for example `platinum00001/site-theme` on GitHub Pages). Restyling both sites means editing one file.
 - `styleguide.html` shows every component in every theme with a contrast readout. `compare.html` shows two themes side by side at phone width.
@@ -64,10 +62,10 @@ The auto-filter catches links, emails, phone numbers, street addresses, words fr
 GitHub repo, GitHub Pages (static, no build step), Supabase free tier, and GitHub Actions. No Netlify or Vercel.
 
 ## Build order
-Foundations first (tokens and theme, content and config, validated writes, moderation rules, schema hygiene), then the quick wins (one-tap log, seeded feed and goals, "your impact" line, Give link), then the feed, sharing and Clubs area, then the rest. Validated writes and moderation must land before any public launch or Facebook post.
+Foundations first (tokens and theme, content and config, validated writes, moderation rules, schema hygiene), then the quick wins (one-tap log, seeded feed and goals, "your impact" line, Give link), then the feed, sharing and the golf club handoff link, then the rest. Validated writes and moderation must land before any public launch or Facebook post.
 
 ## Open questions for James
-1. Clubs for Love's repo README describes "golf clubs → a first bag for someone in recovery", not finding meeting space for clubs. Which mission is right, or is it both?
+1. Clubs for Love is confirmed as golf clubs. Should the README's "a first bag for someone in recovery" angle stay? (Asked; waiting on the answer.)
 2. Keep the repo public (free Pages needs that) or make it private until launch?
 
 ## Rules
