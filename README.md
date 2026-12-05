@@ -62,6 +62,8 @@ This is the same Supabase project as the other sites. Do not create tables in `p
 
 Writes from the browser call functions (`log_deed`, `submit_spotlight`, `submit_help`, `offer_help`, `report_spotlight`, `record_handoff`). Those functions check lengths, cap people helped at 25, rate-limit each device per day, ignore a filled honeypot, and treat a repeated idempotency key as the same submission. The public can read `wdyh.feed`, `wdyh.community_totals`, and `wdyh.public_help` only.
 
+`python3 supabase/tests/anon_security.py` reloads the schema on local Postgres 17 and checks that `anon` cannot write tables, read device hashes or helper labels, or approve the outbox. The daily cap follows a browser-made device token. A new token gets a new cap. A server-checked challenge such as Cloudflare Turnstile would close that hole; the database cannot.
+
 `admin.html` sends a magic link, then calls `wdyh.admin_queue` if that user is in the existing `public.site_admins` table (matched on `user_id` or `email`). Approve, hide, and star live there. Starring a spotlight or confirming a handoff only queues an outbox row. It does not post.
 
 To let a confirmed Clubs for Love handoff count without a second deed, call `wdyh.record_handoff` with the same idempotency key used in the prefilled link. Anonymous callers cannot mark a handoff confirmed.

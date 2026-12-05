@@ -129,7 +129,7 @@
     var text = String(value || "");
     if (!text) return "";
     if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(text)) return "email";
-    if (/https?:\/\//i.test(text) || /\bwww\./i.test(text)) return "link";
+    if (/https?:\/\//i.test(text) || /\bwww\./i.test(text) || /javascript:|data:/i.test(text)) return "link";
     if (/\d(?:[\s().-]*\d){6,}/.test(text)) return "phone";
     if (/\d{1,6}\s+\S+(?:\s+\S+){0,3}\s+(street|st|avenue|ave|road|rd|drive|dr|lane|ln|boulevard|blvd|court|ct)\b/i.test(text)) return "address";
     if (/\bP\.?\s*O\.?\s*Box\b/i.test(text)) return "address";

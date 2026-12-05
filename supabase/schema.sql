@@ -10,6 +10,8 @@ create schema if not exists wdyh;
 comment on schema wdyh is
   'Who Did You Help. Personal points stay in the browser. This schema holds the shared counter, redacted feed, and the Facebook outbox.';
 
+create schema if not exists extensions;
+
 do $ext$
 begin
   if not exists (select 1 from pg_extension where extname = 'pgcrypto') then
@@ -248,7 +250,7 @@ create or replace function wdyh.device_hash(p_token text)
 returns text
 language plpgsql
 stable
-set search_path = wdyh, public, extensions
+set search_path = pg_catalog, wdyh, public, extensions
 as $fn$
 declare
   result text;
@@ -273,11 +275,13 @@ create or replace function wdyh.text_has_pii(p_text text)
 returns boolean
 language sql
 immutable
+set search_path = pg_catalog
 as $fn$
-  select coalesce(p_text, '') ~ '[0-9]{7,}'
+  select coalesce(p_text, '') ~ '[0-9](?:[[:space:]().+-]*[0-9]){6,}'
     or coalesce(p_text, '') ~* '[[:alnum:]._%+-]+@[[:alnum:].-]+[.][[:alpha:]]{2,}'
     or coalesce(p_text, '') ~* 'https?://'
     or coalesce(p_text, '') ~* 'www[.]'
+    or coalesce(p_text, '') ~* '(javascript|data):'
     or coalesce(p_text, '') ~* '[[:digit:]]+[[:space:]]+[^[:space:]]+[[:space:]]+(street|st|avenue|ave|road|rd|drive|dr|lane|ln|boulevard|blvd|court|ct)\M'
     or coalesce(p_text, '') ~* 'p\.?[[:space:]]*o\.?[[:space:]]*box';
 $fn$;
@@ -286,7 +290,7 @@ create or replace function wdyh.text_is_blocked(p_text text)
 returns boolean
 language sql
 stable
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
   select exists (
     select 1 from wdyh.blocked_terms t
@@ -298,6 +302,7 @@ create or replace function wdyh.is_shouting(p_text text)
 returns boolean
 language sql
 immutable
+set search_path = pg_catalog
 as $fn$
   select char_length(regexp_replace(coalesce(p_text, ''), '[^A-Za-z]', '', 'g')) >= 12
     and char_length(regexp_replace(coalesce(p_text, ''), '[^A-Z]', '', 'g'))::numeric
@@ -308,7 +313,7 @@ create or replace function wdyh.setting_int(p_key text, p_fallback integer)
 returns integer
 language sql
 stable
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
   select coalesce((select (value #>> '{}')::integer from wdyh.settings where key = p_key), p_fallback);
 $fn$;
@@ -317,7 +322,7 @@ create or replace function wdyh.touch_feed()
 returns void
 language sql
 security definer
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
   update wdyh.feed_signal set updated_at = now() where id = 1;
 $fn$;
@@ -326,7 +331,7 @@ create or replace function wdyh.queue_outbox(p_kind text, p_ref uuid, p_message 
 returns void
 language plpgsql
 security definer
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
 begin
   insert into wdyh.outbox (channel, kind, ref_id, payload, status)
@@ -341,7 +346,7 @@ create or replace function wdyh.after_milestone_insert()
 returns trigger
 language plpgsql
 security definer
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
 begin
   perform wdyh.queue_outbox(
@@ -358,7 +363,7 @@ create or replace function wdyh.after_deed_insert()
 returns trigger
 language plpgsql
 security definer
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
 declare
   people integer;
@@ -392,7 +397,7 @@ create or replace function wdyh.after_public_change()
 returns trigger
 language plpgsql
 security definer
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
 begin
   perform wdyh.touch_feed();
@@ -443,7 +448,7 @@ create or replace function wdyh.log_deed(
 returns jsonb
 language plpgsql
 security definer
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
 declare
   v_hash text;
@@ -561,7 +566,7 @@ create or replace function wdyh.submit_spotlight(
 returns jsonb
 language plpgsql
 security definer
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
 declare
   v_hash text;
@@ -626,7 +631,7 @@ create or replace function wdyh.report_spotlight(
 returns jsonb
 language plpgsql
 security definer
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
 declare
   v_hash text;
@@ -663,7 +668,7 @@ create or replace function wdyh.submit_help(
 returns jsonb
 language plpgsql
 security definer
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
 declare
   v_hash text;
@@ -718,7 +723,7 @@ create or replace function wdyh.offer_help(
 returns jsonb
 language plpgsql
 security definer
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
 declare
   v_hash text;
@@ -757,6 +762,35 @@ begin
 end;
 $fn$;
 
+-- Inside SECURITY DEFINER, current_user is the owner, not the caller.
+-- Supabase sets request.jwt.claim.role / auth.role() to anon, authenticated, or service_role.
+create or replace function wdyh.caller_role()
+returns text
+language plpgsql
+stable
+set search_path = pg_catalog, wdyh, public
+as $fn$
+declare
+  result text;
+begin
+  if to_regprocedure('auth.role()') is not null then
+    execute 'select auth.role()' into result;
+    if result is not null and btrim(result) <> '' then
+      return result;
+    end if;
+  end if;
+  result := nullif(current_setting('request.jwt.claim.role', true), '');
+  if result is not null then
+    return result;
+  end if;
+  result := nullif(current_setting('role', true), '');
+  if result is not null and result <> 'none' then
+    return result;
+  end if;
+  return session_user;
+end;
+$fn$;
+
 create or replace function wdyh.record_handoff(
   p_idempotency_key uuid,
   p_device_token text,
@@ -771,7 +805,7 @@ create or replace function wdyh.record_handoff(
 returns jsonb
 language plpgsql
 security definer
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
 declare
   v_hash text;
@@ -803,7 +837,8 @@ begin
     return jsonb_build_object('ok', false, 'error', 'This browser could not be recognized.');
   end if;
 
-  if current_user in ('service_role', 'postgres', 'supabase_admin') then
+  -- Only a trusted server role may mark a handoff confirmed. Anon cannot.
+  if wdyh.caller_role() in ('service_role', 'postgres', 'supabase_admin') then
     v_confirmed := coalesce(p_confirmed, false);
   end if;
 
@@ -872,7 +907,7 @@ returns boolean
 language plpgsql
 stable
 security definer
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
 declare
   v_uid uuid;
@@ -915,7 +950,7 @@ returns jsonb
 language plpgsql
 stable
 security definer
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
 begin
   if not wdyh.is_site_admin() then
@@ -970,7 +1005,7 @@ create or replace function wdyh.admin_act(p_action text, p_id uuid)
 returns jsonb
 language plpgsql
 security definer
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
 declare
   v_uid uuid;
@@ -1038,7 +1073,7 @@ create or replace function wdyh.resync_counter()
 returns void
 language plpgsql
 security definer
-set search_path = wdyh, public
+set search_path = pg_catalog, wdyh, public
 as $fn$
 declare
   people integer;
@@ -1222,12 +1257,30 @@ begin
       execute format('grant select on wdyh.public_help to %I', role_name);
       execute format('grant select on wdyh.community_counter to %I', role_name);
       execute format('grant select on wdyh.feed_signal to %I', role_name);
+      execute format('revoke insert, update, delete on wdyh.feed, wdyh.community_totals, wdyh.public_help from %I', role_name);
     end if;
   end loop;
 end
 $grants$;
 
 revoke all on all functions in schema wdyh from public;
+
+-- Supabase default privileges can grant anon/authenticated directly, which
+-- REVOKE FROM PUBLIC does not remove. Strip those, then grant back only the RPCs.
+do $strip$
+begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    revoke all on all functions in schema wdyh from anon;
+  end if;
+  if exists (select 1 from pg_roles where rolname = 'authenticated') then
+    revoke all on all functions in schema wdyh from authenticated;
+  end if;
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    execute 'grant execute on all functions in schema wdyh to service_role';
+    execute 'alter role service_role bypassrls';
+  end if;
+end
+$strip$;
 
 do $exec$
 declare
@@ -1272,6 +1325,22 @@ alter table wdyh.settings enable row level security;
 alter table wdyh.blocked_terms enable row level security;
 alter table wdyh.community_counter enable row level security;
 alter table wdyh.feed_signal enable row level security;
+
+-- Table owners do not skip these policies. Superusers and BYPASSRLS (service_role) still do.
+alter table wdyh.deeds force row level security;
+alter table wdyh.spotlights force row level security;
+alter table wdyh.spotlight_reports force row level security;
+alter table wdyh.help_requests force row level security;
+alter table wdyh.help_offers force row level security;
+alter table wdyh.handoffs force row level security;
+alter table wdyh.milestones force row level security;
+alter table wdyh.outbox force row level security;
+alter table wdyh.submissions force row level security;
+alter table wdyh.device_daily force row level security;
+alter table wdyh.settings force row level security;
+alter table wdyh.blocked_terms force row level security;
+alter table wdyh.community_counter force row level security;
+alter table wdyh.feed_signal force row level security;
 
 drop policy if exists wdyh_counter_read on wdyh.community_counter;
 create policy wdyh_counter_read on wdyh.community_counter
