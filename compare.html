@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare themes · Who Did You Help?</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="theme/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .pair { display: grid; gap: 1rem; }
+    @media (min-width: 800px) { .pair { grid-template-columns: 1fr 1fr; } }
+    .swatch { padding: 1rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); }
+  </style>
+</head>
+<body>
+  <main class="wrap stack">
+    <p><a href="./">Back to Who Did You Help?</a></p>
+    <h1>Two themes, phone width</h1>
+    <div class="pair">
+      <section data-theme="rtr" class="swatch">
+        <h2>Root to Rise</h2>
+        <p>How many people did I help?</p>
+        <p class="big-number">12</p>
+        <button class="button" type="button">I helped someone</button>
+      </section>
+      <section data-theme="harbour" class="swatch">
+        <h2>Harbour</h2>
+        <p>How many people did I help?</p>
+        <p class="big-number">12</p>
+        <button class="button" type="button">I helped someone</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

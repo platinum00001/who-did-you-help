@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who Did You Help? · Platinum Limo</title>
+  <meta name="description" content="Count the people you help in Falmouth and on Cape Cod. A kindness log from Platinum Limo, beside Clubs for Love and Root to Rise.">
+  <meta name="theme-color" content="#2f5c40">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://healthandwellnessmaps.com/who-did-you-help/">
+  <meta property="og:title" content="Who Did You Help?">
+  <meta property="og:description" content="Count the people you help. Every deed adds up for Cape Cod.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://healthandwellnessmaps.com/who-did-you-help/">
+  <meta property="og:image" content="https://healthandwellnessmaps.com/who-did-you-help/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="theme/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      var allowed = { rtr: 1, harbour: 1, night: 1, clubs: 1 };
+      var params = new URLSearchParams(location.search);
+      var fromQuery = params.get("theme");
+      var saved = "";
+      try { saved = localStorage.getItem("wdyh.theme") || ""; } catch (e) {}
+      var theme = (fromQuery && allowed[fromQuery] && fromQuery) || (saved && allowed[saved] && saved) || "rtr";
+      document.documentElement.setAttribute("data-theme", theme);
+      if (fromQuery && allowed[fromQuery]) {
+        try { localStorage.setItem("wdyh.theme", fromQuery); } catch (e) {}
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect class="logo-ground" width="48" height="48" rx="14"/>
+          <circle class="logo-sun" cx="31" cy="16" r="5"/>
+          <path class="logo-wave" d="M6 30c4 3 7 3 11 0s7-3 11 0 7 3 11 0"/>
+          <path class="logo-wave dim" d="M6 36c4 3 7 3 11 0s7-3 11 0 7 3 11 0"/>
+        </svg>
+        <div>
+          <p class="eyebrow">Falmouth, Massachusetts</p>
+          <h1>Who Did You Help?</h1>
+          <p class="lede" id="lede">A kindness log for Falmouth and the Cape, from Platinum Limo.</p>
+        </div>
+      </div>
+      <!-- Facebook Login stays hidden unless js/config.js sets FACEBOOK_LOGIN_ENABLED to true.
+           It uses Supabase Auth's Facebook provider. No app secret belongs in this repo. -->
+      <button type="button" id="facebook-login" class="button light" hidden>Log in with Facebook</button>
+      <nav aria-label="Our sites">
+        <ul class="sites">
+          <li><a href="https://healthandwellnessmaps.com/">Health and Wellness Maps</a></li>
+          <li><a href="./" aria-current="page">Who Did You Help?</a></li>
+          <li><a href="https://clubsforlove.com/">Clubs for Love</a></li>
+          <li><a href="https://roottorisema.org/">Root to Rise</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="banner">
+    <div class="wrap">
+      <p id="emergency-text">Not for emergencies. Call 911 if someone is in danger. Call or text 988 for a mental health crisis. Dial 211 for local help.</p>
+    </div>
+  </div>
+  <main id="main" class="wrap stack">
+    <p class="eyebrow" id="tagline">Count the people you help. Every deed adds up for Cape Cod.</p>
+    <section class="stats" aria-labelledby="personal-heading">
+      <article class="card stat">
+        <h2 id="personal-heading">How many people did I help?</h2>
+        <p class="big-number"><span id="personal-people">—</span> <span class="unit" id="personal-unit">people</span></p>
+        <p class="meta" id="personal-meta"></p>
+        <p class="fine" id="personal-note"></p>
+      </article>
+      <article class="card stat">
+        <h3>People helped in our community</h3>
+        <p class="mid-number"><span id="community-people">—</span> <span class="unit" id="community-unit">people</span></p>
+        <p class="fine" id="community-note"></p>
+      </article>
+      <article class="card stat">
+        <h3>Your points</h3>
+        <p class="mid-number"><span id="personal-points">—</span> <span class="unit">points</span></p>
+        <p class="fine" id="points-explain"></p>
+        <p class="fine" id="not-money"></p>
+      </article>
+    </section>
+    <section aria-labelledby="badge-heading">
+      <h2 id="badge-heading">Badges</h2>
+      <div class="badges" id="badge-list"></div>
+    </section>
+    <div class="split">
+      <section class="card" id="log-deed" aria-labelledby="log-heading">
+        <form id="deed-form" novalidate>
+          <h2 id="log-heading">I helped someone</h2>
+          <p class="callout" id="privacy-note"></p>
+          <div class="field">
+            <fieldset>
+              <legend>What kind of help? <span class="fine">(required)</span></legend>
+              <div class="chips" id="deed-chips"></div>
+            </fieldset>
+            <div id="type-extra"></div>
+          </div>
+          <div class="field">
+            <label for="description">What you did <span class="fine">(optional — a short line is used if you leave this blank)</span></label>
+            <textarea id="description" name="description" maxlength="280"></textarea>
+          </div>
+          <div class="field">
+            <label id="people-label" for="people-value">How many people were helped?</label>
+            <div class="stepper">
+              <button type="button" class="button secondary" id="people-dec" aria-label="Fewer people">−</button>
+              <output id="people-value" for="people-dec people-inc">1</output>
+              <button type="button" class="button secondary" id="people-inc" aria-label="More people">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="who">Who you helped <span class="fine">(optional, stays on this device)</span></label>
+            <input id="who" name="who" maxlength="48" autocomplete="off" placeholder="a neighbor">
+          </div>
+          <div class="field">
+            <label for="town">Town</label>
+            <input id="town" name="town" maxlength="60" value="Falmouth, MA" autocomplete="address-level2">
+          </div>
+          <div class="field">
+            <label for="deed-date">Date</label>
+            <input id="deed-date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="display-name">Your display name <span class="fine">(optional)</span></label>
+            <input id="display-name" name="display-name" maxlength="40" autocomplete="nickname">
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="company">Company</label>
+            <input id="company" name="company" tabindex="-1" autocomplete="off">
+          </div>
+          <p id="deed-error" class="alert" role="alert" hidden></p>
+          <p id="deed-success" class="success" role="status" tabindex="-1" hidden></p>
+          <button type="submit" class="button" id="deed-submit">I helped someone</button>
+        </form>
+      </section>
+      <section aria-labelledby="feed-heading">
+        <h2 id="feed-heading">Kindness wall</h2>
+        <p id="feed-intro"></p>
+        <p class="fine" id="feed-banner"></p>
+        <p class="fine" id="live-mode"></p>
+        <div class="filters chips" id="filters" role="group" aria-label="Filter the feed"></div>
+        <div class="feed-list" id="feed-list"></div>
+        <button type="button" class="button secondary" id="feed-more" hidden>Show more</button>
+      </section>
+    </div>
+    <section class="give" id="give-back" aria-labelledby="give-heading">
+      <h2 id="give-heading">Giving, kept honest</h2>
+      <p id="impact-intro"></p>
+      <p id="goal-caption"></p>
+      <div id="goal-bar" class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="goal-caption">
+        <span id="goal-fill"></span>
+      </div>
+      <ul id="sponsor-slots"></ul>
+      <p><a class="button light" id="give-link" href="https://roottorisema.org/give/?ref=wdyh">Give to Root to Rise</a></p>
+      <ul id="impact-rungs"></ul>
+    </section>
+    <div class="split">
+      <section class="card" id="request-help" aria-labelledby="help-heading">
+        <form id="help-form" novalidate>
+          <h2 id="help-heading">Request help</h2>
+          <p class="callout" id="help-note"></p>
+          <div class="field">
+            <fieldset>
+              <legend>Category <span class="fine">(required)</span></legend>
+              <div class="chips" id="help-chips"></div>
+            </fieldset>
+          </div>
+          <div class="field">
+            <label for="need">What you need</label>
+            <textarea id="need" maxlength="280" required></textarea>
+          </div>
+          <div class="field">
+            <label for="help-town">Town</label>
+            <input id="help-town" maxlength="60" value="Falmouth, MA">
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="help-company">Company</label>
+            <input id="help-company" tabindex="-1" autocomplete="off">
+          </div>
+          <p id="help-error" class="alert" role="alert" hidden></p>
+          <p id="help-success" class="success" role="status" tabindex="-1" hidden></p>
+          <button type="submit" class="button">Request help</button>
+        </form>
+      </section>
+      <section class="card" id="spotlight" aria-labelledby="spot-heading">
+        <form id="spot-form" novalidate>
+          <h2 id="spot-heading">Spotlight a charity</h2>
+          <p class="callout" id="spotlight-note"></p>
+          <div class="field">
+            <label for="spot-name">Charity or group</label>
+            <input id="spot-name" maxlength="80" required>
+          </div>
+          <div class="field">
+            <label for="spot-town">Town</label>
+            <input id="spot-town" maxlength="60" value="Falmouth, MA">
+          </div>
+          <div class="field">
+            <label for="spot-what">What they’re doing</label>
+            <textarea id="spot-what" maxlength="280" required></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="spot-company">Company</label>
+            <input id="spot-company" tabindex="-1" autocomplete="off">
+          </div>
+          <p id="spot-error" class="alert" role="alert" hidden></p>
+          <p id="spot-success" class="success" role="status" tabindex="-1" hidden></p>
+          <button type="submit" class="button">Share the spotlight</button>
+        </form>
+      </section>
+    </div>
+    <noscript><p>This page needs JavaScript to log deeds and update the counters.</p></noscript>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Who Did You Help?</strong> From Platinum Limo (James Sweet), Falmouth, Massachusetts.</p>
+      <p>A companion to Root to Rise / Inspiration Is Everywhere, a recovery cafe and community in Falmouth. Sister project: <a href="https://clubsforlove.com/">Clubs for Love</a>, which finds homes for donated golf clubs.</p>
+      <nav aria-label="Our sites">
+        <ul class="sites">
+          <li><a href="https://healthandwellnessmaps.com/">Health and Wellness Maps</a></li>
+          <li><a href="./">Who Did You Help?</a></li>
+          <li><a href="https://clubsforlove.com/">Clubs for Love</a></li>
+          <li><a href="https://roottorisema.org/">Root to Rise</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="data-deletion.html">Data deletion</a></li>
+          <li><a href="styleguide.html">Style guide</a></li>
+        </ul>
+      </nav>
+      <p>
+        <label for="theme-select">Color theme</label>
+        <select id="theme-select">
+          <option value="rtr">Root to Rise</option>
+          <option value="harbour">Harbour</option>
+          <option value="night">Night</option>
+          <option value="clubs">Clubs</option>
+        </select>
+      </p>
+      <p><button type="button" class="text-button" id="reset-demo">Reset this browser</button></p>
+      <p class="fine">Version 1. Your own count, points, and badges stay on this device. Points are not a donation.</p>
+    </div>
+  </footer>
+  <div id="announce" class="visually-hidden" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/content-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

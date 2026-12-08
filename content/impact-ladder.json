@@ -1,0 +1,19 @@
+{
+  "giveUrl": "https://roottorisema.org/give/?ref=wdyh",
+  "wishlistUrl": "",
+  "intro": "A Food or Donation deed can be a cue to give money directly to Root to Rise, on their own Give page. Deeds and points on this site are not that gift.",
+  "rungs": [
+    {
+      "deeds": 1,
+      "text": "One person got a practical hand."
+    },
+    {
+      "deeds": 10,
+      "text": "Ten separate moments of help, from ten deeds."
+    },
+    {
+      "deeds": 25,
+      "text": "A steady stretch of neighbors showing up."
+    }
+  ]
+}
