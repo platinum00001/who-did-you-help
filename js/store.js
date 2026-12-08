@@ -792,7 +792,8 @@
     var category = trim(input.category);
     var town = trim(input.town) || rules().defaultTown;
     if (trim(input.honeypot)) return Promise.resolve({ ok: true, ignored: true });
-    if (!deedType(category) || category === "golf-clubs") return Promise.resolve({ ok: false, field: "category", error: "Choose a category." });
+    var helpType = deedType(category);
+    if (!helpType || helpType.href) return Promise.resolve({ ok: false, field: "category", error: "Choose a category." });
     if (!need || need.length > 280) return Promise.resolve({ ok: false, field: "need", error: "Say what you need, briefly." });
     if (piiProblem(need) || piiProblem(town) || isBlocked(need)) {
       return Promise.resolve({ ok: false, field: "need", error: privacyMessage() });

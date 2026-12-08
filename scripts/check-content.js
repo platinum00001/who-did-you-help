@@ -46,6 +46,16 @@ if (!golf || golf.peoplePer !== 1 || golf.href !== "https://clubsforlove.com/") 
   console.error("deed-types.json must include golf-clubs: 1 person per set, linking to Clubs for Love.");
   process.exit(1);
 }
+const gave = (bundle["deed-types"] || []).find((item) => item.id === "gave-items");
+if (!gave || gave.peoplePer !== 1 || gave.label !== "Gave items" || gave.defaultNote !== "Gave a usable item a new home." || gave.href !== "https://healthandwellnessmaps.com/give-and-get/") {
+  console.error("deed-types.json must include gave-items for Give & Get Cape Cod.");
+  process.exit(1);
+}
+const giveGet = (bundle.sites || []).find((item) => item.href === "https://healthandwellnessmaps.com/give-and-get/");
+if (!giveGet) {
+  console.error("sites.json must link Give & Get Cape Cod next to Clubs for Love.");
+  process.exit(1);
+}
 
 const points = bundle.points || {};
 if (!(points.perDeed > points.perPerson)) {

@@ -16,6 +16,11 @@
     if (node && node.textContent !== value) node.textContent = value;
   }
 
+  function typeLabel(id) {
+    var type = (content["deed-types"] || []).filter(function (item) { return item.id === id; })[0];
+    return type ? type.label : id;
+  }
+
   function selectedType() {
     var pressed = document.querySelector("#deed-chips [aria-pressed='true']");
     return pressed ? pressed.getAttribute("data-type") : "";
@@ -29,16 +34,23 @@
     var extra = $("type-extra");
     extra.replaceChildren();
     if (!type) return;
-    if (type.id === "golf-clubs") {
-      text("people-label", "How many sets?");
-      $("people-dec").setAttribute("aria-label", "Fewer sets");
-      $("people-inc").setAttribute("aria-label", "More sets");
+    if (type.unit) {
+      var plural = type.unitPlural || type.unit;
+      text("people-label", "How many " + plural + "?");
+      $("people-dec").setAttribute("aria-label", "Fewer " + plural);
+      $("people-inc").setAttribute("aria-label", "More " + plural);
+    } else {
+      text("people-label", "How many people were helped?");
+      $("people-dec").setAttribute("aria-label", "Fewer people");
+      $("people-inc").setAttribute("aria-label", "More people");
+    }
+    if (type.href && type.blurb) {
       var blurb = document.createElement("p");
       blurb.className = "hint";
-      blurb.textContent = type.blurb || strings.golfUnit || "";
+      blurb.textContent = type.blurb;
       var link = document.createElement("a");
       link.href = type.href;
-      link.textContent = "Clubs for Love";
+      link.textContent = type.linkLabel || type.label;
       link.rel = "noopener noreferrer";
       extra.append(blurb, link);
     } else {
@@ -195,7 +207,7 @@
     var meta = document.createElement("p");
     meta.className = "meta";
     var bits = [];
-    if (item.category) bits.push(item.category === "golf-clubs" ? "Golf clubs" : item.category);
+    if (item.category) bits.push(typeLabel(item.category));
     if (item.town) bits.push(item.town);
     if (item.peopleHelped) bits.push(item.peopleHelped === 1 ? "1 person" : item.peopleHelped + " people");
     if (item.helped) bits.push("Helped " + item.helped);
@@ -287,7 +299,7 @@
       button.setAttribute("aria-pressed", "false");
       button.textContent = type.label;
       deedChips.append(button);
-      if (type.id !== "golf-clubs") {
+      if (!type.href) {
         var help = button.cloneNode(true);
         helpChips.append(help);
       }

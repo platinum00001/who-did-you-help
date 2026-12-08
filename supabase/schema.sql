@@ -190,7 +190,7 @@ begin
   end if;
   if not exists (select 1 from pg_constraint where conname = 'wdyh_deeds_type') then
     alter table wdyh.deeds add constraint wdyh_deeds_type check (
-      deed_type in ('Food', 'Ride', 'Listened', 'Chores', 'Donation', 'Kindness', 'Other', 'golf-clubs')
+      deed_type in ('Food', 'Ride', 'Listened', 'Chores', 'Donation', 'Kindness', 'Other', 'golf-clubs', 'gave-items')
     );
   end if;
   if not exists (select 1 from pg_constraint where conname = 'wdyh_deeds_note_len') then
@@ -481,7 +481,7 @@ begin
     return jsonb_build_object('ok', false, 'error', 'This browser could not be recognized for the daily limit.');
   end if;
 
-  if p_deed_type not in ('Food', 'Ride', 'Listened', 'Chores', 'Donation', 'Kindness', 'Other', 'golf-clubs') then
+  if p_deed_type not in ('Food', 'Ride', 'Listened', 'Chores', 'Donation', 'Kindness', 'Other', 'golf-clubs', 'gave-items') then
     return jsonb_build_object('ok', false, 'error', 'Choose what kind of help it was.');
   end if;
 
@@ -494,6 +494,7 @@ begin
   if v_note = '' then
     v_note := case
       when p_deed_type = 'golf-clubs' then 'A set of golf clubs found a new home.'
+      when p_deed_type = 'gave-items' then 'Gave a usable item a new home.'
       else 'Helped someone nearby.'
     end;
   end if;

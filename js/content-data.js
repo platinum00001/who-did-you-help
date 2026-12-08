@@ -88,7 +88,19 @@ window.WDYH_CONTENT = {
       "unit": "set",
       "unitPlural": "sets",
       "blurb": "Donating or rehoming a set of golf clubs counts as one person helped. Clubs for Love finds a home for the clubs, and the story can stay as quiet as you want.",
-      "href": "https://clubsforlove.com/"
+      "href": "https://clubsforlove.com/",
+      "linkLabel": "Clubs for Love"
+    },
+    {
+      "id": "gave-items",
+      "label": "Gave items",
+      "defaultNote": "Gave a usable item a new home.",
+      "peoplePer": 1,
+      "unit": "item",
+      "unitPlural": "items",
+      "blurb": "Giving something away, or filling a request on Give & Get Cape Cod, counts as one person helped.",
+      "href": "https://healthandwellnessmaps.com/give-and-get/",
+      "linkLabel": "Give & Get Cape Cod"
     }
   ],
   "feed-types": [
@@ -213,6 +225,11 @@ window.WDYH_CONTENT = {
       "name": "Clubs for Love",
       "href": "https://clubsforlove.com/",
       "note": "New homes for donated golf clubs."
+    },
+    {
+      "name": "Give & Get Cape Cod",
+      "href": "https://healthandwellnessmaps.com/give-and-get/",
+      "note": "Usable things, passed along. One item given away counts as one person helped."
     },
     {
       "name": "Root to Rise",
