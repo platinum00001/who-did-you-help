@@ -3,8 +3,8 @@
    The anon key is meant to be public. Never put the service-role key,
    a Facebook Page token, or any other secret in this file. */
 window.WDYH_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "https://oiousqgzqcjanikglkxl.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_IJHa5taHcttV2DSZq45fWQ_bVbRDbA2",
   /* Boolean true shows Log in with Facebook (Supabase Auth). Leave false until Meta is ready. */
   FACEBOOK_LOGIN_ENABLED: false
 };

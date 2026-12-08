@@ -1277,7 +1277,7 @@ begin
   end if;
   if exists (select 1 from pg_roles where rolname = 'service_role') then
     execute 'grant execute on all functions in schema wdyh to service_role';
-    execute 'alter role service_role bypassrls';
+    -- service_role already bypasses RLS on Supabase; altering it needs superuser, so skip.
   end if;
 end
 $strip$;
