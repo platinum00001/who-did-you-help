@@ -218,6 +218,11 @@ window.WDYH_CONTENT = {
       "name": "Root to Rise",
       "href": "https://roottorisema.org/",
       "note": "Recovery cafe and community in Falmouth."
+    },
+    {
+      "name": "Who Did I Help Cape Cod",
+      "href": "https://www.facebook.com/profile.php?id=61597095371663",
+      "note": "Facebook Page. Login and automatic posting stay off."
     }
   ],
   "sponsors": {
