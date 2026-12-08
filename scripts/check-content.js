@@ -21,6 +21,17 @@ names.forEach((name) => {
   }
 });
 
+const selfSite = (bundle.sites || []).find((item) => item.here);
+const parentSite = (bundle.sites || []).find((item) => item.href === "https://healthandwellnessmaps.com/");
+if (!selfSite || selfSite.href !== "https://healthandwellnessmaps.com/who-did-you-help/") {
+  console.error("sites.json self URL must be https://healthandwellnessmaps.com/who-did-you-help/");
+  process.exit(1);
+}
+if (!parentSite) {
+  console.error("sites.json must link back to https://healthandwellnessmaps.com/");
+  process.exit(1);
+}
+
 const golf = (bundle["deed-types"] || []).find((item) => item.id === "golf-clubs");
 if (!golf || golf.peoplePer !== 1 || golf.href !== "https://clubsforlove.com/") {
   console.error("deed-types.json must include golf-clubs: 1 person per set, linking to Clubs for Love.");

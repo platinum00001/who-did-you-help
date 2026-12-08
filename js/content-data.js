@@ -200,8 +200,13 @@ window.WDYH_CONTENT = {
   },
   "sites": [
     {
+      "name": "Health and Wellness Maps",
+      "href": "https://healthandwellnessmaps.com/",
+      "note": "The map this log lives on."
+    },
+    {
       "name": "Who Did You Help?",
-      "href": "https://whodidyouhelp.healthandwellnessmaps.com/",
+      "href": "https://healthandwellnessmaps.com/who-did-you-help/",
       "here": true
     },
     {
