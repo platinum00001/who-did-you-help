@@ -31,6 +31,15 @@ if (!parentSite) {
   console.error("sites.json must link back to https://healthandwellnessmaps.com/");
   process.exit(1);
 }
+const facebookPage = (bundle.sites || []).find((item) => item.href === "https://www.facebook.com/profile.php?id=61597095371663");
+if (!facebookPage || facebookPage.name !== "Who Did I Help Cape Cod") {
+  console.error("sites.json must link to the Who Did I Help Cape Cod Facebook Page.");
+  process.exit(1);
+}
+if (bundle.config && bundle.config.facebookLogin !== false) {
+  console.error("content/config.json must keep facebookLogin false.");
+  process.exit(1);
+}
 
 const golf = (bundle["deed-types"] || []).find((item) => item.id === "golf-clubs");
 if (!golf || golf.peoplePer !== 1 || golf.href !== "https://clubsforlove.com/") {
