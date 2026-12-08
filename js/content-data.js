@@ -99,7 +99,7 @@ window.WDYH_CONTENT = {
       "unit": "item",
       "unitPlural": "items",
       "blurb": "Giving something away, or filling a request on Give & Get Cape Cod, counts as one person helped.",
-      "href": "https://healthandwellnessmaps.com/give-and-get/",
+      "href": "https://platinum00001.github.io/give-and-get-cape-cod/",
       "linkLabel": "Give & Get Cape Cod"
     }
   ],
@@ -228,7 +228,7 @@ window.WDYH_CONTENT = {
     },
     {
       "name": "Give & Get Cape Cod",
-      "href": "https://healthandwellnessmaps.com/give-and-get/",
+      "href": "https://platinum00001.github.io/give-and-get-cape-cod/",
       "note": "Usable things, passed along. One item given away counts as one person helped."
     },
     {
