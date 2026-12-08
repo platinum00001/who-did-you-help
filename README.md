@@ -20,6 +20,10 @@ A Clubs for Love thank-you page can open the one-tap log already filled in:
 
 `index.html?deed=golf-clubs&town=Falmouth`
 
+Give & Get Cape Cod uses the same shape for a usable item:
+
+`index.html?deed=gave-items&town=Falmouth,%20MA&key=<uuid>`
+
 Add `&key=` with a UUID if the same handoff might also be recorded through the database, so it is not counted twice. Add `?theme=harbour` (or `night` or `clubs`) to switch palettes. The default palette is Root to Rise.
 
 ## What lives where
