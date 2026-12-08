@@ -88,7 +88,7 @@ window.WDYH_CONTENT = {
       "unit": "set",
       "unitPlural": "sets",
       "blurb": "Donating or rehoming a set of golf clubs counts as one person helped. Clubs for Love finds a home for the clubs, and the story can stay as quiet as you want.",
-      "href": "https://platinum00001.github.io/clubs-for-love/"
+      "href": "https://clubsforlove.com/"
     }
   ],
   "feed-types": [
@@ -201,12 +201,12 @@ window.WDYH_CONTENT = {
   "sites": [
     {
       "name": "Who Did You Help?",
-      "href": "./",
+      "href": "https://whodidyouhelp.healthandwellnessmaps.com/",
       "here": true
     },
     {
       "name": "Clubs for Love",
-      "href": "https://platinum00001.github.io/clubs-for-love/",
+      "href": "https://clubsforlove.com/",
       "note": "New homes for donated golf clubs."
     },
     {

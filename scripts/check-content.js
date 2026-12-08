@@ -22,7 +22,7 @@ names.forEach((name) => {
 });
 
 const golf = (bundle["deed-types"] || []).find((item) => item.id === "golf-clubs");
-if (!golf || golf.peoplePer !== 1 || !String(golf.href || "").includes("platinum00001.github.io/clubs-for-love")) {
+if (!golf || golf.peoplePer !== 1 || golf.href !== "https://clubsforlove.com/") {
   console.error("deed-types.json must include golf-clubs: 1 person per set, linking to Clubs for Love.");
   process.exit(1);
 }

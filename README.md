@@ -80,7 +80,7 @@ To let a confirmed Clubs for Love handoff count without a second deed, call `wdy
 
 ## GitHub Pages
 
-Not enabled. Turn it on only after you approve going live: Settings → Pages → Deploy from branch → `main` → `/` (root). The repo includes `.nojekyll` so Pages serves the files as they are. There is no build step. The likely address is `https://platinum00001.github.io/who-did-you-help/`.
+Not enabled. Turn it on only after you approve going live: Settings → Pages → Deploy from branch → `main` → `/` (root). The repo includes `.nojekyll` so Pages serves the files as they are, and a `CNAME` for `whodidyouhelp.healthandwellnessmaps.com`. There is no build step. The site address is `https://whodidyouhelp.healthandwellnessmaps.com/`. Privacy: `https://whodidyouhelp.healthandwellnessmaps.com/privacy.html`. Data deletion: `https://whodidyouhelp.healthandwellnessmaps.com/data-deletion.html`.
 
 ## Fonts
 
